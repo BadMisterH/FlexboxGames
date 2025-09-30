@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guide Interactif Flexbox</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Guide Interactif Flexbox</h1>
+
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('basics')">
+          Les Bases
+        </button>
+        <button class="tab" onclick="showTab('direction')">Direction</button>
+        <button class="tab" onclick="showTab('alignment')">Alignement</button>
+        <button class="tab" onclick="showTab('wrapping')">
+          Retour à la ligne
+        </button>
+      </div>
+
+      <div id="basics" class="tab-content active">
+        <div class="section">
+          <h3>🚀 Qu'est-ce que Flexbox ?</h3>
+          <div class="controls">
+            <div class="control-group">
+              <label>Activer Flexbox :</label>
+              <button onclick="toggleFlex()">ON/OFF</button>
+            </div>
+            <div class="control-group">
+              <label>Nombre d'éléments :</label>
+              <select onchange="changeItemCount(this.value)">
+                <option value="3">3 éléments</option>
+                <option value="2">2 éléments</option>
+                <option value="4">4 éléments</option>
+                <option value="5">5 éléments</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="demo-container" id="basicDemo">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+
+          <div class="property-display" id="basicCSS">
+            .container { display: flex; }
+          </div>
+
+          <div class="explanation">
+            <h4>💡 Explication</h4>
+            <p>
+              Flexbox transforme un conteneur en "boîte flexible" où les
+              éléments s'organisent automatiquement. Activez/désactivez pour
+              voir la différence !
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="direction" class="tab-content">
+        <div class="section">
+          <h3>🧭 Direction des éléments</h3>
+          <div class="controls">
+            <div class="control-group">
+              <label>flex-direction :</label>
+              <select onchange="changeDirection(this.value)">
+                <option value="row">row (horizontal →)</option>
+                <option value="column">column (vertical ↓)</option>
+                <option value="row-reverse">row-reverse (← horizontal)</option>
+                <option value="column-reverse">
+                  column-reverse (↑ vertical)
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="demo-container" id="directionDemo" style="display: flex">
+            <div class="flex-item">Premier</div>
+            <div class="flex-item">Deuxième</div>
+            <div class="flex-item">Troisième</div>
+          </div>
+
+          <div class="property-display" id="directionCSS">
+            .container { display: flex; flex-direction: row; }
+          </div>
+
+          <div class="explanation">
+            <h4>💡 Explication</h4>
+            <p>
+              La propriété <strong>flex-direction</strong> définit dans quelle
+              direction les éléments sont disposés. C'est l'axe principal de
+              votre layout !
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="alignment" class="tab-content">
+        <div class="section">
+          <h3>🎯 Alignement des éléments</h3>
+          <div class="controls">
+            <div class="control-group">
+              <label>justify-content (axe principal) :</label>
+              <select onchange="changeJustify(this.value)">
+                <option value="flex-start">flex-start</option>
+                <option value="center">center</option>
+                <option value="flex-end">flex-end</option>
+                <option value="space-between">space-between</option>
+                <option value="space-around">space-around</option>
+                <option value="space-evenly">space-evenly</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>align-items (axe secondaire) :</label>
+              <select onchange="changeAlign(this.value)">
+                <option value="stretch">stretch</option>
+                <option value="flex-start">flex-start</option>
+                <option value="center">center</option>
+                <option value="flex-end">flex-end</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            class="demo-container"
+            id="alignDemo"
+            style="display: flex; height: 200px"
+          >
+            <div class="flex-item">A</div>
+            <div class="flex-item">B</div>
+            <div class="flex-item">C</div>
+          </div>
+
+          <div class="property-display" id="alignCSS">
+            .container { display: flex; justify-content: flex-start;
+            align-items: stretch; }
+          </div>
+
+          <div class="explanation">
+            <h4>💡 Explication</h4>
+            <p>
+              <strong>justify-content</strong> contrôle l'alignement sur l'axe
+              principal (horizontal par défaut).<br />
+              <strong>align-items</strong> contrôle l'alignement sur l'axe
+              secondaire (vertical par défaut).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="wrapping" class="tab-content">
+        <div class="section">
+          <h3>📦 Retour à la ligne</h3>
+          <div class="controls">
+            <div class="control-group">
+              <label>flex-wrap :</label>
+              <select onchange="changeWrap(this.value)">
+                <option value="nowrap">nowrap</option>
+                <option value="wrap">wrap</option>
+                <option value="wrap-reverse">wrap-reverse</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>Taille des éléments :</label>
+              <select onchange="changeItemSize(this.value)">
+                <option value="auto">Automatique</option>
+                <option value="150px">150px</option>
+                <option value="200px">200px</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="demo-container" id="wrapDemo" style="display: flex">
+            <div class="flex-item">Élément 1</div>
+            <div class="flex-item">Élément 2</div>
+            <div class="flex-item">Élément 3</div>
+            <div class="flex-item">Élément 4</div>
+            <div class="flex-item">Élément 5</div>
+          </div>
+
+          <div class="property-display" id="wrapCSS">
+            .container { display: flex; flex-wrap: nowrap; }
+          </div>
+
+          <div class="explanation">
+            <h4>💡 Explication</h4>
+            <p>
+              <strong>flex-wrap</strong> détermine si les éléments peuvent
+              passer à la ligne suivante quand il n'y a plus de place. Essayez
+              avec des éléments plus larges !
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
