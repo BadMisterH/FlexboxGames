@@ -1,4 +1,161 @@
-# 🚀 Guide Interactif Flexbox
+# 🎮 FlexboxGames - Plateforme d'Apprentissage Interactive
+
+**Une plateforme gamifiée pour apprendre Flexbox et CSS Grid de manière interactive !**
+
+## 🌟 Fonctionnalités
+
+### 🏆 Système de Progression Gamifié
+- **Points et niveaux** : De "Rookie" à "CSS Legend"
+- **Progression visuelle** : Barre de progression animée
+- **Sauvegarde automatique** : Progression conservée localement
+
+### 🧠 Quiz Interactifs
+- **Questions pratiques** avec exemples de code
+- **Feedback pédagogique** immédiat
+- **Système de points** selon les performances
+- **Interface responsive** mobile/desktop
+
+### � Mini-Éditeur de Code
+- **Éditeur HTML/CSS** avec coloration syntaxique
+- **Aperçu temps réel** dans iframe sécurisé
+- **Vérification automatique** des solutions
+- **Système d'indices** progressifs
+- **Scoring intelligent** avec feedback détaillé
+
+### �🚀 Modules d'Apprentissage
+- **Flexbox Bases** : display, direction, alignement, wrapping
+- **Flexbox Avancé** : flex-grow, flex-shrink, order, défis pratiques
+- **CSS Grid** (à venir) : layouts complexes et responsives
+
+## 🚀 Installation & Utilisation
+
+### Option 1 : Ouverture directe
+```bash
+# Ouvrir directement dans le navigateur
+open index.html
+```
+
+### Option 2 : Serveur local (recommandé)
+```bash
+# Avec Python 3
+python3 -m http.server 8000
+
+# Avec Node.js (si http-server installé)
+npx http-server
+
+# Puis ouvrir : http://localhost:8000
+```
+
+## 🎯 Comment Utiliser
+
+1. **Navigation** : Cliquez sur les onglets pour explorer les modules
+2. **Interaction** : Manipulez les contrôles pour voir les effets en temps réel
+3. **Défis** : Cliquez sur "Commencer le défi" pour coder dans l'éditeur
+4. **Quiz** : Testez vos connaissances dans l'onglet "🧠 Quiz"
+5. **Progression** : Voyez vos points et niveau en haut de page
+
+## 🏗️ Structure du Projet
+
+```
+FlexboxGames/
+├── index.html          # Page principale
+├── style.css           # Styles globaux + nouvelles fonctionnalités
+├── script.js           # Logique JavaScript modulaire
+├── quiz-example.json   # Exemple de structure de quiz
+├── test-features.html  # Page de test des fonctionnalités
+└── README.md          # Ce fichier
+```
+
+## 🔧 Architecture Technique
+
+### Frontend
+- **Vanilla JavaScript** : ES6+, classes modulaires
+- **CSS3** : Flexbox, Grid, animations, responsive
+- **HTML5** : Sémantique, accessibilité
+
+### Fonctionnalités Avancées
+- **LocalStorage** : Sauvegarde progression
+- **Iframe sandboxing** : Aperçu sécurisé du code
+- **Debouncing** : Optimisation des updates
+- **Event delegation** : Performance optimisée
+
+## 🎨 Personnalisation
+
+### Ajouter un nouveau module
+```javascript
+// Dans script.js
+class NewModuleDemo extends FlexDemo {
+  constructor() {
+    super("newModuleDemo", "newModuleCSS");
+  }
+  
+  // Vos méthodes personnalisées
+}
+```
+
+### Créer un nouveau quiz
+```json
+// Dans quiz-example.json
+{
+  "id": 6,
+  "question": "Votre question ici",
+  "options": [...],
+  "explanation": {...}
+}
+```
+
+### Modifier les niveaux
+```javascript
+// Dans ProgressManager class
+const levels = [
+  { name: 'Votre Niveau', min: 0, icon: '🎯' }
+];
+```
+
+## 📱 Responsive Design
+
+- **Mobile First** : Optimisé pour smartphones
+- **Tablettes** : Interface adaptée aux écrans moyens  
+- **Desktop** : Expérience complète avec preview côte-à-côte
+
+## 🚀 Fonctionnalités Futures
+
+### Prochaines versions
+- [ ] **CSS Grid complet** : Modules grid avancés
+- [ ] **Système de badges** : Accomplissements spéciaux
+- [ ] **Mode sombre** : Thème alternatif
+- [ ] **Partage social** : Partager ses créations
+- [ ] **Communauté** : Commentaires et évaluations
+- [ ] **Analytics** : Suivi des performances d'apprentissage
+
+### Extensions possibles
+- [ ] **Autres CSS** : Animations, Grid, Responsive
+- [ ] **JavaScript** : Modules d'apprentissage JS
+- [ ] **Frameworks** : React, Vue, Angular
+- [ ] **Backend** : Comptes utilisateur, sync cloud
+
+## 🤝 Contribution
+
+Pour contribuer au projet :
+
+1. **Fork** le repository
+2. **Créez** une branche pour votre fonctionnalité
+3. **Testez** vos modifications
+4. **Soumettez** une pull request
+
+## 📄 Licence
+
+Ce projet est sous licence MIT. Libre d'utilisation pour l'éducation et projets personnels.
+
+## 🙏 Remerciements
+
+- **Flexbox Froggy** : Inspiration pour l'apprentissage ludique
+- **CSS Grid Garden** : Référence pour les exercices interactifs
+- **CodePen** : Inspiration pour l'éditeur en ligne
+
+---
+
+**Créé avec ❤️ pour rendre l'apprentissage CSS amusant et interactif !**
 
 Un outil pédagogique interactif pour apprendre et maîtriser CSS Flexbox de manière visuelle et pratique.
 

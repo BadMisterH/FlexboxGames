@@ -10,6 +10,23 @@
     <div class="container">
       <h1>Guide Interactif Flexbox</h1>
 
+      <!-- Barre de progression et points -->
+      <div class="progress-header">
+        <div class="user-progress">
+          <div class="level-badge">
+            <span class="level-icon">🌱</span>
+            <span class="level-text">Rookie</span>
+          </div>
+          <div class="points-display">
+            <span class="points-icon">⭐</span>
+            <span class="points-text" id="userPoints">0 points</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="tabs">
         <button class="tab active" onclick="showTab('basics')">
           Les Bases
@@ -18,6 +35,12 @@
         <button class="tab" onclick="showTab('alignment')">Alignement</button>
         <button class="tab" onclick="showTab('wrapping')">
           Retour à la ligne
+        </button>
+        <button class="tab" onclick="showTab('advanced')">
+          Avancé
+        </button>
+        <button class="tab quiz-tab" onclick="showTab('quiz')">
+          🧠 Quiz
         </button>
       </div>
 
@@ -193,6 +216,249 @@
               passer à la ligne suivante quand il n'y a plus de place. Essayez
               avec des éléments plus larges !
             </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Flexbox Avancé -->
+      <div id="advanced" class="tab-content">
+        <div class="section">
+          <h3>🚀 Flexbox Avancé - Propriétés des éléments</h3>
+          
+          <div class="controls">
+            <div class="control-group">
+              <label>flex-grow (Élément 1) :</label>
+              <input type="range" min="0" max="3" step="0.1" value="0" 
+                     onchange="changeFlexGrow(1, this.value)">
+              <span id="growValue1">0</span>
+            </div>
+            <div class="control-group">
+              <label>flex-grow (Élément 2) :</label>
+              <input type="range" min="0" max="3" step="0.1" value="1" 
+                     onchange="changeFlexGrow(2, this.value)">
+              <span id="growValue2">1</span>
+            </div>
+            <div class="control-group">
+              <label>flex-shrink (Élément 3) :</label>
+              <input type="range" min="0" max="3" step="0.1" value="1" 
+                     onchange="changeFlexShrink(3, this.value)">
+              <span id="shrinkValue3">1</span>
+            </div>
+            <div class="control-group">
+              <label>order (Élément 1) :</label>
+              <select onchange="changeOrder(1, this.value)">
+                <option value="0">0 (défaut)</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="-1">-1</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="demo-container" id="advancedDemo" style="display: flex; width: 400px;">
+            <div class="flex-item advanced-item" id="advItem1" data-info="flex-grow: 0">
+              Item 1
+              <small class="item-info">flex-grow: 0</small>
+            </div>
+            <div class="flex-item advanced-item" id="advItem2" data-info="flex-grow: 1">
+              Item 2
+              <small class="item-info">flex-grow: 1</small>
+            </div>
+            <div class="flex-item advanced-item" id="advItem3" data-info="flex-shrink: 1">
+              Item 3
+              <small class="item-info">flex-shrink: 1</small>
+            </div>
+          </div>
+
+          <div class="property-display" id="advancedCSS">
+            .item1 { flex-grow: 0; }<br>
+            .item2 { flex-grow: 1; }<br>
+            .item3 { flex-shrink: 1; }
+          </div>
+
+          <div class="explanation">
+            <h4>💡 Explication</h4>
+            <p>
+              <strong>flex-grow</strong> : Définit comment un élément grandit pour occuper l'espace disponible.<br>
+              <strong>flex-shrink</strong> : Définit comment un élément rétrécit quand il manque d'espace.<br>
+              <strong>order</strong> : Change l'ordre d'affichage sans modifier le HTML.
+            </p>
+          </div>
+
+          <div class="challenge-box">
+            <h4>🎯 Défi : Créez une barre de navigation</h4>
+            <p>Faites en sorte que le logo reste fixe, le menu s'étende, et le bouton de connexion reste à droite !</p>
+            <button class="challenge-btn" onclick="startChallenge()">Commencer le défi</button>
+          </div>
+
+          <!-- Mini-éditeur de code pour les défis -->
+          <div class="code-challenge" id="codeChallenge" style="display: none;">
+            <div class="challenge-header">
+              <h4>🔥 Défi Navbar - Utilisez Flexbox !</h4>
+              <p>Objectif : Créez une navbar avec logo fixe, menu extensible et bouton à droite</p>
+            </div>
+
+            <div class="challenge-workspace">
+              <div class="editor-section">
+                <div class="editor-tabs">
+                  <button class="editor-tab active" onclick="switchEditorTab('html')">HTML</button>
+                  <button class="editor-tab" onclick="switchEditorTab('css')">CSS</button>
+                </div>
+
+                <div class="editor-container">
+                  <!-- Éditeur HTML -->
+                  <div class="editor-panel active" id="htmlEditor">
+                    <div class="editor-header">
+                      <span>📄 Structure HTML</span>
+                      <button class="hint-btn" onclick="showHint('html')">💡 Indice</button>
+                    </div>
+                    <textarea 
+                      class="code-editor" 
+                      id="htmlCode"
+                      placeholder="Écrivez votre HTML ici..."
+                      spellcheck="false"
+                    ><nav class="navbar">
+  <div class="logo">MonLogo</div>
+  <ul class="menu">
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#">À propos</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="login-btn">Connexion</button>
+</nav></textarea>
+                  </div>
+
+                  <!-- Éditeur CSS -->
+                  <div class="editor-panel" id="cssEditor">
+                    <div class="editor-header">
+                      <span>🎨 Styles CSS</span>
+                      <button class="hint-btn" onclick="showHint('css')">💡 Indice</button>
+                    </div>
+                    <textarea 
+                      class="code-editor" 
+                      id="cssCode"
+                      placeholder="Écrivez votre CSS ici..."
+                      spellcheck="false"
+                    >.navbar {
+  display: /* À vous de jouer ! */;
+  /* Ajoutez vos propriétés Flexbox ici */
+  padding: 1rem 2rem;
+  background: #2d3748;
+  color: white;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #667eea;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.menu a:hover {
+  background: #4a5568;
+}
+
+.login-btn {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}</textarea>
+                  </div>
+                </div>
+
+                <div class="editor-actions">
+                  <button class="action-btn preview-btn" onclick="updatePreview()">
+                    🔄 Actualiser l'aperçu
+                  </button>
+                  <button class="action-btn reset-btn" onclick="resetChallenge()">
+                    ↺ Reset
+                  </button>
+                  <button class="action-btn check-btn" onclick="checkSolution()">
+                    ✅ Vérifier ma solution
+                  </button>
+                </div>
+              </div>
+
+              <div class="preview-section">
+                <div class="preview-header">
+                  <span>👀 Aperçu en temps réel</span>
+                  <div class="preview-status" id="previewStatus">
+                    <span class="status-indicator">⚪</span>
+                    <span class="status-text">En attente...</span>
+                  </div>
+                </div>
+                <div class="preview-container">
+                  <iframe id="previewFrame" class="preview-iframe"></iframe>
+                </div>
+                
+                <div class="solution-feedback" id="solutionFeedback" style="display: none;">
+                  <!-- Le feedback apparaîtra ici -->
+                </div>
+              </div>
+            </div>
+
+            <div class="challenge-hints" id="challengeHints" style="display: none;">
+              <!-- Les indices apparaîtront ici -->
+            </div>
+
+            <div class="challenge-footer">
+              <button class="close-challenge-btn" onclick="closeChallenge()">
+                ← Retour au module
+              </button>
+              <div class="challenge-progress">
+                <span>Récompenses possibles :</span>
+                <span class="reward">🥇 Solution parfaite : +50 pts</span>
+                <span class="reward">🥈 Solution correcte : +30 pts</span>
+                <span class="reward">🥉 Tentative : +10 pts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Quiz -->
+      <div id="quiz" class="tab-content">
+        <div class="section">
+          <div class="quiz-header">
+            <h3>🧠 Quiz Flexbox - Testez vos connaissances !</h3>
+            <div class="quiz-progress">
+              <span class="quiz-score">Score: <span id="quizScore">0</span>/5</span>
+              <span class="quiz-question-count">Question <span id="currentQuestion">1</span> sur 5</span>
+            </div>
+          </div>
+
+          <div class="quiz-container" id="quizContainer">
+            <!-- Les questions seront générées dynamiquement -->
+            <div class="quiz-start">
+              <div class="quiz-intro">
+                <h4>🎯 Prêt à tester vos connaissances Flexbox ?</h4>
+                <p>Ce quiz contient 5 questions de difficulté progressive. Vous gagnerez des points selon vos performances !</p>
+                <ul class="quiz-rewards">
+                  <li>🥇 5/5 correct : +100 points</li>
+                  <li>🥈 4/5 correct : +80 points</li>
+                  <li>🥉 3/5 correct : +60 points</li>
+                </ul>
+                <button class="quiz-start-btn" onclick="startQuiz()">Commencer le Quiz</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>

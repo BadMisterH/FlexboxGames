@@ -1,0 +1,109 @@
+{
+  "module": "flexbox-alignment",
+  "title": "Quiz : Alignement Flexbox",
+  "description": "Testez vos connaissances sur justify-content et align-items",
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple-choice",
+      "question": "Quelle propriété contrôle l'alignement sur l'axe principal en Flexbox ?",
+      "code": ".container {\n  display: flex;\n  /* Propriété pour centrer horizontalement ? */\n}",
+      "options": [
+        { "id": "a", "text": "align-items", "correct": false },
+        { "id": "b", "text": "justify-content", "correct": true },
+        { "id": "c", "text": "text-align", "correct": false },
+        { "id": "d", "text": "align-content", "correct": false }
+      ],
+      "explanation": {
+        "correct": "✅ **justify-content** contrôle l'alignement sur l'axe principal. Par défaut (flex-direction: row), l'axe principal est horizontal.",
+        "incorrect": {
+          "a": "❌ align-items contrôle l'axe secondaire (vertical par défaut)",
+          "c": "❌ text-align ne fonctionne que pour le texte, pas pour les conteneurs flex",
+          "d": "❌ align-content fonctionne uniquement avec flex-wrap: wrap"
+        }
+      },
+      "difficulty": "beginner",
+      "points": 10
+    },
+    {
+      "id": 2,
+      "type": "visual-choice",
+      "question": "Quel sera le résultat de ce code ?",
+      "code": ".container {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  height: 200px;\n}",
+      "visual_options": [
+        {
+          "id": "a",
+          "description": "Éléments espacés uniformément, centrés verticalement",
+          "image": "layout-a.svg",
+          "correct": true
+        },
+        {
+          "id": "b", 
+          "description": "Éléments groupés au centre",
+          "image": "layout-b.svg",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "description": "Éléments en colonne",
+          "image": "layout-c.svg", 
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "correct": "✅ **space-between** répartit les éléments avec l'espace maximum entre eux, **align-items: center** les centre verticalement.",
+        "incorrect": "❌ Relisez les propriétés : space-between crée de l'espace ENTRE les éléments, pas autour."
+      },
+      "difficulty": "intermediate",
+      "points": 15
+    },
+    {
+      "id": 3,
+      "type": "code-completion",
+      "question": "Complétez le code pour créer une navbar responsive centrée",
+      "template": ".navbar {\n  display: flex;\n  ___: center;\n  ___: center;\n  gap: 20px;\n}",
+      "correct_answer": {
+        "blank1": "justify-content",
+        "blank2": "align-items"
+      },
+      "explanation": "Pour centrer parfaitement en Flexbox : justify-content (axe principal) + align-items (axe secondaire) = centrage parfait !",
+      "difficulty": "intermediate", 
+      "points": 20
+    },
+    {
+      "id": 4,
+      "type": "debugging",
+      "question": "Pourquoi les éléments ne sont-ils pas centrés ?",
+      "code": ".container {\n  display: flex;\n  text-align: center;\n  vertical-align: middle;\n}",
+      "options": [
+        { "id": "a", "text": "Il manque height: 100vh", "correct": false },
+        { "id": "b", "text": "Il faut utiliser justify-content et align-items", "correct": true },
+        { "id": "c", "text": "display: flex est incorrect", "correct": false }
+      ],
+      "explanation": {
+        "correct": "✅ text-align et vertical-align ne fonctionnent pas avec Flexbox. Utilisez justify-content et align-items !",
+        "incorrect": "Ces propriétés sont héritées du CSS traditionnel et n'ont aucun effet sur les conteneurs flex."
+      },
+      "difficulty": "beginner",
+      "points": 10
+    },
+    {
+      "id": 5,
+      "type": "practical",
+      "question": "Créez un footer sticky en bas de page",
+      "challenge": {
+        "description": "Utilisez Flexbox pour que le footer reste toujours en bas, même avec peu de contenu",
+        "starter_html": "<div class=\"page\">\n  <header>Header</header>\n  <main>Contenu</main>\n  <footer>Footer</footer>\n</div>",
+        "solution": {
+          "css": ".page {\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n}\n\nmain {\n  flex: 1;\n}",
+          "explanation": "flex: 1 sur main lui donne toute la place disponible, poussant le footer en bas."
+        }
+      },
+      "difficulty": "advanced",
+      "points": 25
+    }
+  ],
+  "passing_score": 70,
+  "total_points": 80,
+  "estimated_time": "8-10 minutes"
+}
